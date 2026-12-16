@@ -10,4 +10,10 @@
     <string name="orion_release_version_title">Versi Rilis</string>
     <string name="orion_maintainer_title">Maintainer</string>
     <string name="orion_build_date_title">Tanggal build</string>
+
+    <!-- OrionOS About Phone Hardware Specs -->
+    <string name="orion_spec_processor">Prosesor</string>
+    <string name="orion_spec_ram">RAM</string>
+    <string name="orion_spec_display">Layar</string>
+    <string name="orion_spec_battery">Baterai</string>
 </resources>

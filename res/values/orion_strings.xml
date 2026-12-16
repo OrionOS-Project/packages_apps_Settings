@@ -12,4 +12,10 @@
     <string name="orion_release_version_title">Release Version</string>
     <string name="orion_maintainer_title">Maintainer</string>
     <string name="orion_build_date_title">Build date</string>
+
+    <!-- OrionOS About Phone Hardware Specs -->
+    <string name="orion_spec_processor">Processor</string>
+    <string name="orion_spec_ram">RAM</string>
+    <string name="orion_spec_display">Display</string>
+    <string name="orion_spec_battery">Battery</string>
 </resources>
