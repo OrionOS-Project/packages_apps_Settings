@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Copyright (C) 2019 The Android Open Source Project
+  Copyright (C) 2024-2026 HorizonDroidLabs
+  Copyright (C) 2026 The OrionOS Project
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -21,55 +23,132 @@
     android:title="@string/firmware_version"
     settings:keywords="@string/keywords_android_version">
 
-    <!-- Android version -->
-    <Preference
-        android:key="os_firmware_version"
-        android:title="@string/firmware_version"
-        android:summary="@string/summary_placeholder"
-        settings:enableCopying="true"
-        settings:searchable="false"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController"/>
+    <!-- OrionOS logo banner -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="orion_logo"
+        android:layout="@layout/orion_pref_card_logo"
+        android:selectable="false"/>
 
-    <!-- Security patch -->
-    <Preference
-        android:key="security_key"
-        android:title="@string/security_patch"
-        settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.SecurityPatchLevelPreferenceController"/>
-
-    <!-- Mainline module version -->
-    <Preference
-        android:key="module_version"
-        android:title="@string/module_version"
+    <!-- Storage card (left column) -->
+    <com.android.settings.deviceinfo.firmwareversion.OrionStoragePreference
+        android:key="orion_storage_info"
+        android:icon="@drawable/ic_orion_storage"
+        android:title="@string/storage_settings"
         android:summary="@string/summary_placeholder"
-        settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.MainlineModuleVersionPreferenceController"/>
+        android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
+        android:layout="@layout/orion_preference_storage"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionStoragePreferenceController"/>
 
-    <!-- Baseband -->
+    <!-- Device name card (right column) -->
     <Preference
-        android:key="base_band"
-        android:title="@string/baseband_version"
+        android:key="orion_device_name"
+        android:icon="@drawable/ic_orion_device"
+        android:title="@string/my_device_info_device_name_preference_title"
         android:summary="@string/summary_placeholder"
-        android:selectable="false"
+        android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
+        android:layout="@layout/orion_preference_device"
         settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.BasebandVersionPreferenceController"/>
+        settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
 
-    <!-- Kernel -->
+    <!-- Maintainer accent card -->
     <Preference
-        android:key="kernel_version"
-        android:title="@string/kernel_version"
+        android:key="orion_maintainer"
+        android:icon="@drawable/ic_orion_maintainer"
+        android:title="@string/orion_maintainer_title"
         android:summary="@string/summary_placeholder"
-        android:selectable="false"
+        android:layout="@layout/orion_pref_card_sin_accent"
         settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.KernelVersionPreferenceController"/>
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionMaintainerPreferenceController"/>
 
-    <!-- Build -->
-    <Preference
-        android:key="os_build_number"
-        android:title="@string/build_number"
-        android:summary="@string/summary_placeholder"
-        android:selectable="false"
-        settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController"/>
+    <!-- OrionOS version section -->
+    <PreferenceCategory
+        android:key="orion_version_category"
+        android:title="@string/orion_version_category_title"
+        android:layout="@layout/orion_preference_category">
+
+        <!-- Release version -->
+        <Preference
+            android:key="orion_release_version"
+            android:title="@string/orion_release_version_title"
+            android:summary="@string/summary_placeholder"
+            android:layout="@layout/orion_pref_card_top"
+            settings:enableCopying="true"
+            settings:searchable="false"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionVersionPreferenceController"/>
+
+        <!-- Android version -->
+        <Preference
+            android:key="os_firmware_version"
+            android:title="@string/firmware_version"
+            android:summary="@string/summary_placeholder"
+            android:layout="@layout/orion_pref_card_bot"
+            settings:enableCopying="true"
+            settings:searchable="false"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController"/>
+    </PreferenceCategory>
+
+    <!-- Android version details section (Android 17) -->
+    <PreferenceCategory
+        android:key="android_version_category"
+        android:title="@string/orion_android_version_category_title"
+        android:layout="@layout/orion_preference_category">
+
+        <!-- Security patch -->
+        <Preference
+            android:key="security_key"
+            android:title="@string/security_patch"
+            android:layout="@layout/orion_pref_card_top"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.SecurityPatchLevelPreferenceController"/>
+
+        <!-- Mainline module / Google Play system update -->
+        <Preference
+            android:key="module_version"
+            android:title="@string/module_version"
+            android:summary="@string/summary_placeholder"
+            android:layout="@layout/orion_pref_card_mid"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.MainlineModuleVersionPreferenceController"/>
+
+        <!-- Baseband -->
+        <Preference
+            android:key="base_band"
+            android:title="@string/baseband_version"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            android:layout="@layout/orion_pref_card_mid"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.BasebandVersionPreferenceController"/>
+
+        <!-- Kernel -->
+        <Preference
+            android:key="kernel_version"
+            android:title="@string/kernel_version"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            android:layout="@layout/orion_pref_card_mid"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.KernelVersionPreferenceController"/>
+
+        <!-- Build date -->
+        <Preference
+            android:key="orion_build_date"
+            android:title="@string/orion_build_date_title"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            android:layout="@layout/orion_pref_card_mid"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionBuildDatePreferenceController"/>
+
+        <!-- Build number -->
+        <Preference
+            android:key="os_build_number"
+            android:title="@string/build_number"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            android:layout="@layout/orion_pref_card_bot"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.firmwareversion.SimpleBuildNumberPreferenceController"/>
+    </PreferenceCategory>
 
 </PreferenceScreen>

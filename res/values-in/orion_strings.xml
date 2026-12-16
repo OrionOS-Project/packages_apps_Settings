@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The OrionOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- OrionOS About Phone / Firmware Version -->
+    <string name="orion_version_category_title">Versi Orion</string>
+    <string name="orion_android_version_category_title">Versi Android</string>
+    <string name="orion_release_version_title">Versi Rilis</string>
+    <string name="orion_maintainer_title">Maintainer</string>
+    <string name="orion_build_date_title">Tanggal build</string>
+</resources>
