@@ -9,26 +9,13 @@
     android:key="orion_about_phone_screen"
     android:title="@string/about_settings">
 
-    <!-- OrionOS Hero Banner + Single Clean Divider Spec Grid -->
+    <!-- OrionOS Hero Banner + Single Clean Divider Spec Grid (with Device details row) -->
     <com.android.settingslib.widget.LayoutPreference
         android:key="orion_about_device_header"
         android:order="-100"
         android:layout="@layout/orion_about_phone_header"
         android:selectable="false"
         settings:controller="com.android.settings.deviceinfo.aboutphone.OrionAboutDeviceController"/>
-
-    <!-- Standalone "Device details" button opening stock MyDeviceInfoFragment -->
-    <PreferenceCategory
-        android:key="orion_device_details_category"
-        android:order="10"
-        android:selectable="false">
-
-        <Preference
-            android:key="orion_device_details"
-            android:order="1"
-            android:title="@string/my_device_info_device_details_category_title"
-            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"/>
-    </PreferenceCategory>
 
     <!-- Device identifiers -->
     <PreferenceCategory

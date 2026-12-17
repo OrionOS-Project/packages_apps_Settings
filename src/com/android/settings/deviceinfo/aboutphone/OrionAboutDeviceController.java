@@ -101,6 +101,15 @@ public class OrionAboutDeviceController extends BasePreferenceController {
             });
         }
 
+        final View deviceDetailsRow = pref.findViewById(R.id.orion_spec_device_details_row);
+        if (deviceDetailsRow != null) {
+            deviceDetailsRow.setOnClickListener(v -> new SubSettingLauncher(mContext)
+                    .setDestination(MyDeviceInfoFragment.class.getName())
+                    .setTitleRes(R.string.my_device_info_device_details_category_title)
+                    .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
+                    .launch());
+        }
+
         final TextView statusBadge = pref.findViewById(R.id.orion_about_status_badge);
         if (statusBadge != null) {
             String status = SystemProperties.get(ORION_STATUS_PROP, "Unofficial");
