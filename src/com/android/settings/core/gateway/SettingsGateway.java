@@ -111,6 +111,7 @@ import com.orion.molecular.fragments.LockscreenFragment;
 import com.orion.molecular.fragments.MiscFragment;
 import com.orion.molecular.fragments.NotificationsFragment;
 import com.orion.molecular.fragments.QuickSettingsFragment;
+import com.orion.molecular.fragments.SpoofingFragment;
 import com.orion.molecular.fragments.StatusBarFragment;
 import com.orion.molecular.fragments.ThemesFragment;
 import com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment;
@@ -273,6 +274,7 @@ public class SettingsGateway {
             ThemesFragment.class.getName(),
             StatusBarFragment.class.getName(),
             QuickSettingsFragment.class.getName(),
+            SpoofingFragment.class.getName(),
             LockscreenFragment.class.getName(),
             NotificationsFragment.class.getName(),
             ButtonsFragment.class.getName(),
