@@ -31,6 +31,7 @@ import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.utils.DesktopSettingsUtils;
+import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.search.SearchIndexable;
 
 import java.util.Arrays;
@@ -86,6 +87,19 @@ public class SystemDashboardFragment extends DashboardFragment {
         // Remove from the root screen and add to the target category
         getPreferenceScreen().removePreference(preference);
         targetCategory.addPreference(preference);
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        if (tile != null && "org.lineageos.lineageparts".equals(tile.getPackageName())) {
+            final String comp = tile.getComponentName();
+            if (comp != null && (comp.endsWith(".StatusBarSettings")
+                    || comp.endsWith(".ButtonSettings"))) {
+                // Moved to OrionOS Molecular
+                return false;
+            }
+        }
+        return super.displayTile(tile);
     }
 
     @Override
