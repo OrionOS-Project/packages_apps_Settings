@@ -55,6 +55,8 @@ android_library {
     srcs: [
         "src/**/*.java",
         "src/**/*.kt",
+        "Molecular/src/**/*.java",
+        "Molecular/src/**/*.kt",
     ],
     exclude_srcs: [
         "src/com/android/settings/biometrics/fingerprint2/lib/**/*.kt",
@@ -65,6 +67,7 @@ android_library {
         "res",
         "res-export", // for external usage
         "res-product",
+        "Molecular/res",
     ],
     optional_uses_libs: ["com.android.extensions.appfunctions"],
     static_libs: [
@@ -132,6 +135,9 @@ android_library {
         // Lineage dependencies
         "org.lineageos.platform.internal",
         "LineagePreferenceLib",
+
+        // OrionOS dependencies
+        "VendorSupport-preference",
     ],
 
     plugins: [

@@ -104,6 +104,15 @@ import com.android.settings.deviceinfo.PublicVolumeSettings;
 import com.android.settings.deviceinfo.StorageDashboardFragment;
 import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;
 import com.android.settings.deviceinfo.aboutphone.OrionAboutPhoneFragment;
+import com.orion.molecular.MolecularFragment;
+import com.orion.molecular.fragments.AboutOrionFragment;
+import com.orion.molecular.fragments.ButtonsFragment;
+import com.orion.molecular.fragments.LockscreenFragment;
+import com.orion.molecular.fragments.MiscFragment;
+import com.orion.molecular.fragments.NotificationsFragment;
+import com.orion.molecular.fragments.QuickSettingsFragment;
+import com.orion.molecular.fragments.StatusBarFragment;
+import com.orion.molecular.fragments.ThemesFragment;
 import com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
 import com.android.settings.deviceinfo.legal.ModuleLicensesDashboard;
@@ -260,6 +269,15 @@ public class SettingsGateway {
             DisplaySettings.class.getName(),
             MyDeviceInfoFragment.class.getName(),
             OrionAboutPhoneFragment.class.getName(),
+            MolecularFragment.class.getName(),
+            ThemesFragment.class.getName(),
+            StatusBarFragment.class.getName(),
+            QuickSettingsFragment.class.getName(),
+            LockscreenFragment.class.getName(),
+            NotificationsFragment.class.getName(),
+            ButtonsFragment.class.getName(),
+            MiscFragment.class.getName(),
+            AboutOrionFragment.class.getName(),
             ModuleLicensesDashboard.class.getName(),
             ManageApplications.class.getName(),
             AppStorageSettings.class.getName(),

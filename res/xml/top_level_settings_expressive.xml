@@ -21,6 +21,19 @@
     android:key="top_level_settings">
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:order="-135"
+        android:key="top_level_molecular_category">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.orion.molecular.MolecularFragment"
+            android:icon="@drawable/ic_homepage_molecular"
+            android:key="top_level_molecular"
+            android:order="-10"
+            android:title="@string/molecular_title"
+            android:summary="@string/molecular_summary"
+            settings:highlightableMenuKey="@string/molecular_menu_key"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
         android:order="-130"
         android:key="top_level_connectivity_category">
         <com.android.settings.widget.HomepagePreference
