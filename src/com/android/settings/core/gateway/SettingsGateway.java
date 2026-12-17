@@ -107,6 +107,7 @@ import com.android.settings.deviceinfo.aboutphone.OrionAboutPhoneFragment;
 import com.orion.molecular.MolecularFragment;
 import com.orion.molecular.fragments.AboutOrionFragment;
 import com.orion.molecular.fragments.ButtonsFragment;
+import com.orion.molecular.fragments.DynamicBarFragment;
 import com.orion.molecular.fragments.LockscreenFragment;
 import com.orion.molecular.fragments.MiscFragment;
 import com.orion.molecular.fragments.NotificationsFragment;
@@ -277,6 +278,7 @@ public class SettingsGateway {
             SpoofingFragment.class.getName(),
             LockscreenFragment.class.getName(),
             NotificationsFragment.class.getName(),
+            DynamicBarFragment.class.getName(),
             ButtonsFragment.class.getName(),
             MiscFragment.class.getName(),
             AboutOrionFragment.class.getName(),
