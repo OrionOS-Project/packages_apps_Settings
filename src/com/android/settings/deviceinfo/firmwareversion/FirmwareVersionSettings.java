@@ -21,14 +21,10 @@ package com.android.settings.deviceinfo.firmwareversion;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
@@ -47,21 +43,6 @@ public class FirmwareVersionSettings extends DashboardFragment {
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.firmware_version;
-    }
-
-    @Override
-    public RecyclerView onCreateRecyclerView(
-            LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        RecyclerView recyclerView = super.onCreateRecyclerView(inflater, container, savedInstanceState);
-        GridLayoutManager layoutManager = new GridLayoutManager(getActivity(), 2);
-        layoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
-            @Override
-            public int getSpanSize(int position) {
-                return (position == 1 || position == 2) ? 1 : 2;
-            }
-        });
-        recyclerView.setLayoutManager(layoutManager);
-        return recyclerView;
     }
 
     @Override

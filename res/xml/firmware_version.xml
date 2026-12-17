@@ -23,42 +23,13 @@
     android:title="@string/firmware_version"
     settings:keywords="@string/keywords_android_version">
 
-    <!-- OrionOS logo banner -->
+    <!-- OrionOS unified header: Logo + 2-column Storage/Device + Accent Maintainer -->
     <com.android.settingslib.widget.LayoutPreference
-        android:key="orion_logo"
-        android:layout="@layout/orion_pref_card_logo"
-        android:selectable="false"/>
-
-    <!-- Storage card (left column) -->
-    <com.android.settings.deviceinfo.firmwareversion.OrionStoragePreference
-        android:key="orion_storage_info"
-        android:icon="@drawable/ic_orion_storage"
-        android:title="@string/storage_settings"
-        android:summary="@string/summary_placeholder"
-        android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
-        android:layout="@layout/orion_preference_storage"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionStoragePreferenceController"/>
-
-    <!-- Device name card (right column) -->
-    <Preference
-        android:key="orion_device_name"
-        android:icon="@drawable/ic_orion_device"
-        android:title="@string/my_device_info_device_name_preference_title"
-        android:summary="@string/summary_placeholder"
-        android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
-        android:layout="@layout/orion_preference_device"
-        settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
-
-    <!-- Maintainer accent card -->
-    <Preference
-        android:key="orion_maintainer"
-        android:icon="@drawable/ic_orion_maintainer"
-        android:title="@string/orion_maintainer_title"
-        android:summary="@string/summary_placeholder"
-        android:layout="@layout/orion_pref_card_sin_accent"
-        settings:enableCopying="true"
-        settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionMaintainerPreferenceController"/>
+        android:key="orion_firmware_header"
+        android:order="-100"
+        android:layout="@layout/orion_firmware_header"
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.firmwareversion.OrionFirmwareHeaderController"/>
 
     <!-- OrionOS version section -->
     <PreferenceCategory
