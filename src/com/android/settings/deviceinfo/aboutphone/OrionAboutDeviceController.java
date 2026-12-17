@@ -5,13 +5,16 @@
 
 package com.android.settings.deviceinfo.aboutphone;
 
+import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
+import android.content.Intent;
 import android.hardware.display.DisplayManager;
 import android.os.Build;
 import android.os.SystemProperties;
 import android.os.storage.StorageManager;
+import android.provider.Settings;
 import android.text.BidiFormatter;
 import android.text.TextUtils;
 import android.text.format.Formatter;
@@ -25,7 +28,6 @@ import com.android.internal.os.PowerProfile;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.SubSettingLauncher;
-import com.android.settings.deviceinfo.StorageDashboardFragment;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
 import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment;
 import com.android.settingslib.deviceinfo.PrivateStorageInfo;
@@ -89,11 +91,14 @@ public class OrionAboutDeviceController extends BasePreferenceController {
 
         final View storageCard = pref.findViewById(R.id.orion_spec_storage_card);
         if (storageCard != null) {
-            storageCard.setOnClickListener(v -> new SubSettingLauncher(mContext)
-                    .setDestination(StorageDashboardFragment.class.getName())
-                    .setTitleRes(R.string.storage_settings)
-                    .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
-                    .launch());
+            storageCard.setOnClickListener(v -> {
+                Intent intent = new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS);
+                intent.setPackage(mContext.getPackageName());
+                if (!(mContext instanceof Activity)) {
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                }
+                mContext.startActivity(intent);
+            });
         }
 
         final TextView statusBadge = pref.findViewById(R.id.orion_about_status_badge);

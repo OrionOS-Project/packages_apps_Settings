@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The OrionOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="orion_about_phone_screen"
+    android:title="@string/about_settings">
+
+    <!-- OrionOS Hero Banner + Single Clean Divider Spec Grid -->
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="orion_about_device_header"
+        android:order="-100"
+        android:layout="@layout/orion_about_phone_header"
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.aboutphone.OrionAboutDeviceController"/>
+
+    <!-- Standalone "Device details" button opening stock MyDeviceInfoFragment -->
+    <PreferenceCategory
+        android:key="orion_device_details_category"
+        android:order="10"
+        android:selectable="false">
+
+        <Preference
+            android:key="orion_device_details"
+            android:order="1"
+            android:title="@string/my_device_info_device_details_category_title"
+            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"/>
+    </PreferenceCategory>
+
+    <!-- Device identifiers -->
+    <PreferenceCategory
+        android:key="device_identifiers_category"
+        android:order="20"
+        android:title="@string/my_device_info_device_identifiers_category_title">
+
+        <!-- IP address -->
+        <Preference
+            android:key="wifi_ip_address"
+            android:order="20"
+            android:title="@string/wifi_ip_address"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"/>
+
+        <!-- Device Wi-Fi MAC address -->
+        <Preference
+            android:key="wifi_mac_address"
+            android:order="21"
+            android:title="@string/status_device_wifi_mac_address"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"
+            settings:enableCopying="true"/>
+
+        <!-- Device up time -->
+        <Preference
+            android:key="up_time"
+            android:order="22"
+            android:title="@string/status_up_time"
+            android:summary="@string/summary_placeholder"
+            android:selectable="false"/>
+
+        <!-- Legal information -->
+        <Preference
+            android:key="legal_container"
+            android:order="23"
+            android:title="@string/legal_information"
+            android:fragment="com.android.settings.LegalSettings"/>
+
+        <!-- Build number -->
+        <Preference
+            android:key="build_number"
+            android:order="24"
+            android:title="@string/build_number"
+            android:summary="@string/summary_placeholder"
+            settings:enableCopying="true"
+            settings:controller="com.android.settings.deviceinfo.BuildNumberPreferenceController"/>
+    </PreferenceCategory>
+
+</PreferenceScreen>
