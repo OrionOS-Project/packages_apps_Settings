@@ -48,11 +48,13 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.EntityHeaderController;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
+import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
@@ -83,9 +85,26 @@ public class MyDeviceInfoFragment extends DashboardFragment
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
-        use(DeviceNamePreferenceController.class).setHost(this /* parent */);
+        final DeviceNamePreferenceController deviceNameController =
+                use(DeviceNamePreferenceController.class);
+        if (deviceNameController != null) {
+            deviceNameController.setHost(this /* parent */);
+        }
         mBuildNumberPreferenceController = use(BuildNumberPreferenceController.class);
         mBuildNumberPreferenceController.setHost(this /* parent */);
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        if (tile != null) {
+            final String pkg = tile.getPackageName();
+            final String comp = tile.getComponentName();
+            if ("org.lineageos.lineageparts".equals(pkg)
+                    || (comp != null && comp.toLowerCase(Locale.ROOT).contains("contributor"))) {
+                return false;
+            }
+        }
+        return super.displayTile(tile);
     }
 
     @Override
@@ -227,7 +246,9 @@ public class MyDeviceInfoFragment extends DashboardFragment
     public void onSetDeviceNameConfirm(boolean confirm) {
         final DeviceNamePreferenceController controller = use(
                 DeviceNamePreferenceController.class);
-        controller.updateDeviceName(confirm);
+        if (controller != null) {
+            controller.updateDeviceName(confirm);
+        }
     }
 
     @Override

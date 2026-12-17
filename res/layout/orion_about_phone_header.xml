@@ -11,261 +11,368 @@
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 
-    <!-- OrionOS Hero Banner Card (clickable -> FirmwareVersionSettings) -->
+    <!-- Outer Bento Container Card (matches Expressive preference card surface color) -->
     <LinearLayout
-        android:id="@+id/orion_about_hero_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="104dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:clickable="true"
-        android:focusable="true"
-        android:background="@drawable/orion_card_bg_sin_accent"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="18dp"
-        android:layout_marginBottom="10dp">
+        android:orientation="vertical"
+        android:background="@drawable/orion_about_container_bg"
+        android:padding="12dp">
 
-        <ImageView
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:src="@drawable/ic_orion_logo"
-            android:tint="@color/settingslib_materialColorOnPrimaryContainer"
-            android:importantForAccessibility="no" />
-
+        <!-- OrionOS Hero Banner Card (clickable -> FirmwareVersionSettings) -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:id="@+id/orion_about_hero_card"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="16dp"
-            android:layout_marginEnd="8dp">
+            android:minHeight="104dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="@drawable/orion_card_bg_sin_accent"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="18dp"
+            android:layout_marginBottom="10dp">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@drawable/ic_orion_logo"
+                android:tint="@color/settingslib_materialColorOnPrimaryContainer"
+                android:importantForAccessibility="no" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="8dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/orion_brand_name"
-                    android:textSize="22sp"
-                    android:fontFamily="sans-serif-black"
-                    android:letterSpacing="-0.01"
-                    android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/orion_brand_name"
+                        android:textSize="22sp"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="-0.01"
+                        android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+
+                    <TextView
+                        android:id="@+id/orion_about_status_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/orion_status_pill_bg"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:textSize="10sp"
+                        android:textAllCaps="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:textColor="@color/settingslib_materialColorOnPrimary" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/orion_about_status_badge"
+                    android:id="@+id/orion_about_version_subtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/orion_status_pill_bg"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="2dp"
-                    android:textSize="10sp"
-                    android:textAllCaps="true"
-                    android:fontFamily="sans-serif-medium"
-                    android:letterSpacing="0.06"
-                    android:textColor="@color/settingslib_materialColorOnPrimary" />
+                    android:layout_marginTop="4dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/settingslib_materialColorOnPrimaryContainer"
+                    android:alpha="0.85" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/orion_about_version_subtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textSize="14sp"
-                android:textColor="@color/settingslib_materialColorOnPrimaryContainer"
-                android:alpha="0.85" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_orion_chevron_right"
+                android:importantForAccessibility="no" />
         </LinearLayout>
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_orion_chevron_right"
-            android:importantForAccessibility="no" />
-    </LinearLayout>
-
-    <!-- 2x2 Hardware Spec Grid: Row 1 (Processor & RAM) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:baselineAligned="false"
-        android:layout_marginBottom="10dp">
-
-        <!-- Processor -->
+        <!-- Row 1: Model & Storage (both clickable) -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="104dp"
-            android:orientation="vertical"
-            android:gravity="center_vertical"
-            android:background="@drawable/orion_card_bg_sin"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp"
-            android:layout_marginEnd="5dp">
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:layout_marginBottom="10dp">
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
-                android:background="@drawable/orion_spec_icon_bg"
-                android:src="@drawable/ic_orion_cpu"
-                android:importantForAccessibility="no" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Model -->
+            <LinearLayout
+                android:id="@+id/orion_spec_model_card"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="@string/orion_spec_processor"
-                android:textSize="12sp"
-                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+                android:layout_weight="1"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/orion_card_bg_sin"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:layout_marginEnd="5dp">
 
-            <TextView
-                android:id="@+id/orion_spec_processor_value"
-                android:layout_width="wrap_content"
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="7dp"
+                    android:background="@drawable/orion_spec_icon_bg"
+                    android:src="@drawable/ic_orion_device_model"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/model_info"
+                    android:textSize="12sp"
+                    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/orion_spec_model_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/settingslib_materialColorOnSurface" />
+            </LinearLayout>
+
+            <!-- Storage -->
+            <LinearLayout
+                android:id="@+id/orion_spec_storage_card"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:textSize="15sp"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/settingslib_materialColorOnSurface" />
+                android:layout_weight="1"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/orion_card_bg_sin"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:layout_marginStart="5dp">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="7dp"
+                    android:background="@drawable/orion_spec_icon_bg"
+                    android:src="@drawable/ic_orion_storage"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/storage_settings"
+                    android:textSize="12sp"
+                    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/orion_spec_storage_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="@string/summary_placeholder"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/settingslib_materialColorOnSurface" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- RAM -->
+        <!-- Row 2: Processor & RAM -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="104dp"
-            android:orientation="vertical"
-            android:gravity="center_vertical"
-            android:background="@drawable/orion_card_bg_sin"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp"
-            android:layout_marginStart="5dp">
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:layout_marginBottom="10dp">
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
-                android:background="@drawable/orion_spec_icon_bg"
-                android:src="@drawable/ic_orion_ram"
-                android:importantForAccessibility="no" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Processor -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="@string/orion_spec_ram"
-                android:textSize="12sp"
-                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+                android:layout_weight="1"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:background="@drawable/orion_card_bg_sin"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:layout_marginEnd="5dp">
 
-            <TextView
-                android:id="@+id/orion_spec_ram_value"
-                android:layout_width="wrap_content"
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="7dp"
+                    android:background="@drawable/orion_spec_icon_bg"
+                    android:src="@drawable/ic_orion_cpu"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/orion_spec_processor"
+                    android:textSize="12sp"
+                    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/orion_spec_processor_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/settingslib_materialColorOnSurface" />
+            </LinearLayout>
+
+            <!-- RAM -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:textSize="15sp"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/settingslib_materialColorOnSurface" />
+                android:layout_weight="1"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:background="@drawable/orion_card_bg_sin"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:layout_marginStart="5dp">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="7dp"
+                    android:background="@drawable/orion_spec_icon_bg"
+                    android:src="@drawable/ic_orion_ram"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/orion_spec_ram"
+                    android:textSize="12sp"
+                    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/orion_spec_ram_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/settingslib_materialColorOnSurface" />
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
 
-    <!-- 2x2 Hardware Spec Grid: Row 2 (Display & Battery) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:baselineAligned="false">
-
-        <!-- Display -->
+        <!-- Row 3: Display & Battery -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="104dp"
-            android:orientation="vertical"
-            android:gravity="center_vertical"
-            android:background="@drawable/orion_card_bg_sin"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp"
-            android:layout_marginEnd="5dp">
+            android:orientation="horizontal"
+            android:baselineAligned="false">
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
-                android:background="@drawable/orion_spec_icon_bg"
-                android:src="@drawable/ic_orion_display"
-                android:importantForAccessibility="no" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Display -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="@string/orion_spec_display"
-                android:textSize="12sp"
-                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+                android:layout_weight="1"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:background="@drawable/orion_card_bg_sin"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:layout_marginEnd="5dp">
 
-            <TextView
-                android:id="@+id/orion_spec_display_value"
-                android:layout_width="wrap_content"
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="7dp"
+                    android:background="@drawable/orion_spec_icon_bg"
+                    android:src="@drawable/ic_orion_display"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/orion_spec_display"
+                    android:textSize="12sp"
+                    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/orion_spec_display_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/settingslib_materialColorOnSurface" />
+            </LinearLayout>
+
+            <!-- Battery -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:textSize="15sp"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/settingslib_materialColorOnSurface" />
-        </LinearLayout>
+                android:layout_weight="1"
+                android:minHeight="104dp"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:background="@drawable/orion_card_bg_sin"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="14dp"
+                android:layout_marginStart="5dp">
 
-        <!-- Battery -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="104dp"
-            android:orientation="vertical"
-            android:gravity="center_vertical"
-            android:background="@drawable/orion_card_bg_sin"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp"
-            android:layout_marginStart="5dp">
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="7dp"
+                    android:background="@drawable/orion_spec_icon_bg"
+                    android:src="@drawable/ic_orion_battery"
+                    android:importantForAccessibility="no" />
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:padding="7dp"
-                android:background="@drawable/orion_spec_icon_bg"
-                android:src="@drawable/ic_orion_battery"
-                android:importantForAccessibility="no" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/orion_spec_battery"
+                    android:textSize="12sp"
+                    android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="@string/orion_spec_battery"
-                android:textSize="12sp"
-                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
-
-            <TextView
-                android:id="@+id/orion_spec_battery_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:textSize="15sp"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/settingslib_materialColorOnSurface" />
+                <TextView
+                    android:id="@+id/orion_spec_battery_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="15sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/settingslib_materialColorOnSurface" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

@@ -22,7 +22,7 @@
     android:key="my_device_info_pref_screen"
     android:title="@string/about_settings">
 
-    <!-- OrionOS Hero Banner + 2x2 Hardware Spec Grid -->
+    <!-- OrionOS Bento Container (Hero Banner + 3x2 Model/Storage/CPU/RAM/Display/Battery) -->
     <com.android.settingslib.widget.LayoutPreference
         android:key="orion_about_device_header"
         android:order="0"
@@ -30,65 +30,11 @@
         android:selectable="false"
         settings:controller="com.android.settings.deviceinfo.aboutphone.OrionAboutDeviceController"/>
 
-    <!-- Essential Device Card (no Basic info header) -->
-    <PreferenceCategory
-        android:key="basic_info_category"
-        android:selectable="false">
-
-        <!-- Device name -->
-        <com.android.settings.widget.ValidatedEditTextPreference
-            android:key="device_name"
-            android:order="1"
-            android:title="@string/my_device_info_device_name_preference_title"
-            android:summary="@string/summary_placeholder"
-            settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController"
-            settings:enableCopying="true"/>
-
-        <!-- Android version (opens OrionOS FirmwareVersionSettings) -->
-        <Preference
-            android:key="firmware_version"
-            android:order="2"
-            android:title="@string/firmware_version"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings"
-            settings:controller="com.android.settings.deviceinfo.firmwareversion.FirmwareVersionPreferenceController"/>
-
-        <!-- Storage -->
-        <Preference
-            android:key="orion_about_storage"
-            android:order="3"
-            android:title="@string/storage_settings"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
-            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController"/>
-
-        <!-- Model & hardware -->
-        <Preference
-            android:key="device_model"
-            android:order="4"
-            android:title="@string/model_info"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment"
-            settings:enableCopying="true"
-            settings:keywords="@string/keywords_model_and_hardware"
-            settings:controller="com.android.settings.deviceinfo.HardwareInfoPreferenceController"/>
-    </PreferenceCategory>
-
     <!-- Device details -->
     <PreferenceCategory
         android:key="device_detail_category"
         android:selectable="false"
         android:title="@string/my_device_info_device_details_category_title">
-
-        <!-- Phone number -->
-        <Preference
-            android:key="phone_number"
-            android:order="10"
-            android:title="@string/status_number"
-            android:summary="@string/summary_placeholder"
-            settings:isPreferenceVisible="@bool/config_show_sim_info"
-            settings:controller="com.android.settings.deviceinfo.PhoneNumberPreferenceController"
-            settings:enableCopying="true"/>
 
         <!-- SIM status -->
         <Preference

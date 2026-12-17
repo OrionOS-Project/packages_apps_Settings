@@ -11,7 +11,10 @@ import android.content.Context;
 import android.hardware.display.DisplayManager;
 import android.os.Build;
 import android.os.SystemProperties;
+import android.os.storage.StorageManager;
+import android.text.BidiFormatter;
 import android.text.TextUtils;
+import android.text.format.Formatter;
 import android.view.Display;
 import android.view.View;
 import android.widget.TextView;
@@ -22,7 +25,12 @@ import com.android.internal.os.PowerProfile;
 import com.android.settings.R;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.deviceinfo.StorageDashboardFragment;
 import com.android.settings.deviceinfo.firmwareversion.FirmwareVersionSettings;
+import com.android.settings.deviceinfo.hardwareinfo.HardwareInfoFragment;
+import com.android.settingslib.deviceinfo.PrivateStorageInfo;
+import com.android.settingslib.deviceinfo.StorageManagerVolumeProvider;
+import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 
 import java.io.BufferedReader;
@@ -38,8 +46,14 @@ public class OrionAboutDeviceController extends BasePreferenceController {
     private static final String BATTERY_DESIGN_CAPACITY_PATH =
             "/sys/class/power_supply/battery/charge_full_design";
 
+    private final StorageManagerVolumeProvider mStorageManagerVolumeProvider;
+
     public OrionAboutDeviceController(Context context, String preferenceKey) {
         super(context, preferenceKey);
+        StorageManager storageManager = mContext.getSystemService(StorageManager.class);
+        mStorageManagerVolumeProvider = storageManager != null
+                ? new StorageManagerVolumeProvider(storageManager)
+                : null;
     }
 
     @Override
@@ -64,6 +78,24 @@ public class OrionAboutDeviceController extends BasePreferenceController {
                     .launch());
         }
 
+        final View modelCard = pref.findViewById(R.id.orion_spec_model_card);
+        if (modelCard != null) {
+            modelCard.setOnClickListener(v -> new SubSettingLauncher(mContext)
+                    .setDestination(HardwareInfoFragment.class.getName())
+                    .setTitleRes(R.string.model_info)
+                    .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
+                    .launch());
+        }
+
+        final View storageCard = pref.findViewById(R.id.orion_spec_storage_card);
+        if (storageCard != null) {
+            storageCard.setOnClickListener(v -> new SubSettingLauncher(mContext)
+                    .setDestination(StorageDashboardFragment.class.getName())
+                    .setTitleRes(R.string.storage_settings)
+                    .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
+                    .launch());
+        }
+
         final TextView statusBadge = pref.findViewById(R.id.orion_about_status_badge);
         if (statusBadge != null) {
             String status = SystemProperties.get(ORION_STATUS_PROP, "Unofficial");
@@ -75,6 +107,16 @@ public class OrionAboutDeviceController extends BasePreferenceController {
             String version = SystemProperties.get(ORION_VERSION_PROP, "17.0");
             String codename = SystemProperties.get(ORION_CODENAME_PROP, "Superoxide");
             versionSubtitle.setText(String.format(Locale.ROOT, "v%s • %s", version, codename));
+        }
+
+        final TextView modelValue = pref.findViewById(R.id.orion_spec_model_value);
+        if (modelValue != null) {
+            modelValue.setText(Build.MODEL);
+        }
+
+        final TextView storageValue = pref.findViewById(R.id.orion_spec_storage_value);
+        if (storageValue != null) {
+            loadStorageSummary(storageValue);
         }
 
         final TextView cpuValue = pref.findViewById(R.id.orion_spec_processor_value);
@@ -96,6 +138,26 @@ public class OrionAboutDeviceController extends BasePreferenceController {
         if (batteryValue != null) {
             batteryValue.setText(getBatteryCapacityInfo());
         }
+    }
+
+    private void loadStorageSummary(TextView target) {
+        if (mStorageManagerVolumeProvider == null) {
+            target.setText(mContext.getString(R.string.device_info_default));
+            return;
+        }
+        ThreadUtils.postOnBackgroundThread(() -> {
+            final PrivateStorageInfo info =
+                    PrivateStorageInfo.getPrivateStorageInfo(mStorageManagerVolumeProvider);
+            final long totalBytes = info.totalBytes;
+            final long usedBytes = Math.max(0L, totalBytes - info.freeBytes);
+            final BidiFormatter bidiFormatter = BidiFormatter.getInstance();
+            final String used =
+                    bidiFormatter.unicodeWrap(Formatter.formatShortFileSize(mContext, usedBytes));
+            final String total =
+                    bidiFormatter.unicodeWrap(Formatter.formatShortFileSize(mContext, totalBytes));
+            final String summary = used + " / " + total;
+            ThreadUtils.postOnMainThread(() -> target.setText(summary));
+        });
     }
 
     private String getProcessorInfo() {
