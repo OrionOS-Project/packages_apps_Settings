@@ -30,11 +30,10 @@
         android:selectable="false"
         settings:controller="com.android.settings.deviceinfo.aboutphone.OrionAboutDeviceController"/>
 
-    <!-- Essential Device Info -->
+    <!-- Essential Device Card (no Basic info header) -->
     <PreferenceCategory
         android:key="basic_info_category"
-        android:selectable="false"
-        android:title="@string/my_device_info_basic_info_category_title">
+        android:selectable="false">
 
         <!-- Device name -->
         <com.android.settings.widget.ValidatedEditTextPreference
@@ -75,7 +74,7 @@
             settings:controller="com.android.settings.deviceinfo.HardwareInfoPreferenceController"/>
     </PreferenceCategory>
 
-    <!-- SIM & Telephony -->
+    <!-- Device details -->
     <PreferenceCategory
         android:key="device_detail_category"
         android:selectable="false"
@@ -124,7 +123,7 @@
             settings:controller="com.android.settings.deviceinfo.imei.ImeiInfoPreferenceController"/>
     </PreferenceCategory>
 
-    <!-- System Identifiers & Build -->
+    <!-- Device identifiers -->
     <PreferenceCategory
         android:key="device_identifiers_category"
         android:title="@string/my_device_info_device_identifiers_category_title">
@@ -138,29 +137,11 @@
             android:selectable="false"
             settings:enableCopying="true"/>
 
-        <!-- Wi-Fi MAC address -->
-        <Preference
-            android:key="saved_accesspoints_wifi_mac_address"
-            android:order="21"
-            android:title="@string/status_wifi_mac_address"
-            android:summary="@string/view_saved_network"
-            android:fragment="com.android.settings.wifi.savedaccesspoints2.SavedAccessPointsWifiSettings2"
-            settings:enableCopying="false"/>
-
-        <!-- Factory Wi-Fi MAC address -->
+        <!-- Device Wi-Fi MAC address -->
         <Preference
             android:key="wifi_mac_address"
-            android:order="22"
+            android:order="21"
             android:title="@string/status_device_wifi_mac_address"
-            android:summary="@string/summary_placeholder"
-            android:selectable="false"
-            settings:enableCopying="true"/>
-
-        <!-- Bluetooth address -->
-        <Preference
-            android:key="bt_address"
-            android:order="23"
-            android:title="@string/status_bt_address"
             android:summary="@string/summary_placeholder"
             android:selectable="false"
             settings:enableCopying="true"/>
@@ -168,7 +149,7 @@
         <!-- Device up time -->
         <Preference
             android:key="up_time"
-            android:order="24"
+            android:order="22"
             android:title="@string/status_up_time"
             android:summary="@string/summary_placeholder"
             android:selectable="false"/>
@@ -176,14 +157,14 @@
         <!-- Legal information -->
         <Preference
             android:key="legal_container"
-            android:order="25"
+            android:order="23"
             android:title="@string/legal_information"
             android:fragment="com.android.settings.LegalSettings"/>
 
         <!-- Build number -->
         <Preference
             android:key="build_number"
-            android:order="26"
+            android:order="24"
             android:title="@string/build_number"
             android:summary="@string/summary_placeholder"
             settings:enableCopying="true"

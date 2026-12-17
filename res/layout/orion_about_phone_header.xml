@@ -7,9 +7,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingHorizontal="16dp"
+    android:paddingHorizontal="0dp"
     android:paddingTop="8dp"
-    android:paddingBottom="12dp">
+    android:paddingBottom="8dp">
 
     <!-- OrionOS Hero Banner Card (clickable -> FirmwareVersionSettings) -->
     <LinearLayout
@@ -24,11 +24,11 @@
         android:background="@drawable/orion_card_bg_sin_accent"
         android:paddingHorizontal="20dp"
         android:paddingVertical="18dp"
-        android:layout_marginBottom="12dp">
+        android:layout_marginBottom="10dp">
 
         <ImageView
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
             android:src="@drawable/ic_orion_logo"
             android:tint="@color/settingslib_materialColorOnPrimaryContainer"
             android:importantForAccessibility="no" />
@@ -101,7 +101,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="94dp"
+            android:minHeight="104dp"
             android:orientation="vertical"
             android:gravity="center_vertical"
             android:background="@drawable/orion_card_bg_sin"
@@ -110,15 +110,17 @@
             android:layout_marginEnd="5dp">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="7dp"
+                android:background="@drawable/orion_spec_icon_bg"
                 android:src="@drawable/ic_orion_cpu"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/orion_spec_processor"
                 android:textSize="12sp"
                 android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
@@ -140,7 +142,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="94dp"
+            android:minHeight="104dp"
             android:orientation="vertical"
             android:gravity="center_vertical"
             android:background="@drawable/orion_card_bg_sin"
@@ -149,15 +151,17 @@
             android:layout_marginStart="5dp">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="7dp"
+                android:background="@drawable/orion_spec_icon_bg"
                 android:src="@drawable/ic_orion_ram"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/orion_spec_ram"
                 android:textSize="12sp"
                 android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
@@ -187,7 +191,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="94dp"
+            android:minHeight="104dp"
             android:orientation="vertical"
             android:gravity="center_vertical"
             android:background="@drawable/orion_card_bg_sin"
@@ -196,15 +200,17 @@
             android:layout_marginEnd="5dp">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="7dp"
+                android:background="@drawable/orion_spec_icon_bg"
                 android:src="@drawable/ic_orion_display"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/orion_spec_display"
                 android:textSize="12sp"
                 android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
@@ -226,7 +232,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:minHeight="94dp"
+            android:minHeight="104dp"
             android:orientation="vertical"
             android:gravity="center_vertical"
             android:background="@drawable/orion_card_bg_sin"
@@ -235,15 +241,17 @@
             android:layout_marginStart="5dp">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:padding="7dp"
+                android:background="@drawable/orion_spec_icon_bg"
                 android:src="@drawable/ic_orion_battery"
                 android:importantForAccessibility="no" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/orion_spec_battery"
                 android:textSize="12sp"
                 android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
