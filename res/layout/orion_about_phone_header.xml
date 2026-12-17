@@ -88,21 +88,20 @@
             android:importantForAccessibility="no" />
     </LinearLayout>
 
-    <!-- Bento Container Card wrapping Model, Storage, Processor, RAM, Display & Battery -->
+    <!-- Single Clean Spec Grid Card with Hairline Dividers -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/orion_about_container_bg"
-        android:padding="12dp">
+        android:clipToOutline="true">
 
-        <!-- Row 1: Model & Storage (both clickable) -->
+        <!-- Row 1: Model | Storage -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:baselineAligned="false"
-            android:layout_marginBottom="10dp">
+            android:baselineAligned="false">
 
             <!-- Model -->
             <LinearLayout
@@ -115,15 +114,14 @@
                 android:gravity="center_vertical"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/orion_card_bg_sin"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="14dp"
-                android:layout_marginEnd="5dp">
+                android:background="?android:attr/selectableItemBackground"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="7dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="6dp"
                     android:background="@drawable/orion_spec_icon_bg"
                     android:src="@drawable/ic_orion_device_model"
                     android:importantForAccessibility="no" />
@@ -148,6 +146,13 @@
                     android:textColor="@color/settingslib_materialColorOnSurface" />
             </LinearLayout>
 
+            <!-- Vertical Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/settingslib_materialColorOutlineVariant"
+                android:alpha="0.45" />
+
             <!-- Storage -->
             <LinearLayout
                 android:id="@+id/orion_spec_storage_card"
@@ -159,15 +164,14 @@
                 android:gravity="center_vertical"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/orion_card_bg_sin"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="14dp"
-                android:layout_marginStart="5dp">
+                android:background="?android:attr/selectableItemBackground"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="7dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="6dp"
                     android:background="@drawable/orion_spec_icon_bg"
                     android:src="@drawable/ic_orion_storage"
                     android:importantForAccessibility="no" />
@@ -194,13 +198,19 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Row 2: Processor & RAM -->
+        <!-- Horizontal Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/settingslib_materialColorOutlineVariant"
+            android:alpha="0.45" />
+
+        <!-- Row 2: Processor | RAM -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:baselineAligned="false"
-            android:layout_marginBottom="10dp">
+            android:baselineAligned="false">
 
             <!-- Processor -->
             <LinearLayout
@@ -210,15 +220,13 @@
                 android:minHeight="104dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
-                android:background="@drawable/orion_card_bg_sin"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="14dp"
-                android:layout_marginEnd="5dp">
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="7dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="6dp"
                     android:background="@drawable/orion_spec_icon_bg"
                     android:src="@drawable/ic_orion_cpu"
                     android:importantForAccessibility="no" />
@@ -243,6 +251,13 @@
                     android:textColor="@color/settingslib_materialColorOnSurface" />
             </LinearLayout>
 
+            <!-- Vertical Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/settingslib_materialColorOutlineVariant"
+                android:alpha="0.45" />
+
             <!-- RAM -->
             <LinearLayout
                 android:layout_width="0dp"
@@ -251,15 +266,13 @@
                 android:minHeight="104dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
-                android:background="@drawable/orion_card_bg_sin"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="14dp"
-                android:layout_marginStart="5dp">
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="7dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="6dp"
                     android:background="@drawable/orion_spec_icon_bg"
                     android:src="@drawable/ic_orion_ram"
                     android:importantForAccessibility="no" />
@@ -285,7 +298,14 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Row 3: Display & Battery -->
+        <!-- Horizontal Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/settingslib_materialColorOutlineVariant"
+            android:alpha="0.45" />
+
+        <!-- Row 3: Display | Battery -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -300,15 +320,13 @@
                 android:minHeight="104dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
-                android:background="@drawable/orion_card_bg_sin"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="14dp"
-                android:layout_marginEnd="5dp">
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="7dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="6dp"
                     android:background="@drawable/orion_spec_icon_bg"
                     android:src="@drawable/ic_orion_display"
                     android:importantForAccessibility="no" />
@@ -333,6 +351,13 @@
                     android:textColor="@color/settingslib_materialColorOnSurface" />
             </LinearLayout>
 
+            <!-- Vertical Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/settingslib_materialColorOutlineVariant"
+                android:alpha="0.45" />
+
             <!-- Battery -->
             <LinearLayout
                 android:layout_width="0dp"
@@ -341,15 +366,13 @@
                 android:minHeight="104dp"
                 android:orientation="vertical"
                 android:gravity="center_vertical"
-                android:background="@drawable/orion_card_bg_sin"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="14dp"
-                android:layout_marginStart="5dp">
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="16dp">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="7dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:padding="6dp"
                     android:background="@drawable/orion_spec_icon_bg"
                     android:src="@drawable/ic_orion_battery"
                     android:importantForAccessibility="no" />

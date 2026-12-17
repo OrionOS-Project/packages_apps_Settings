@@ -25,7 +25,7 @@
     <!-- OrionOS Bento Container (Hero Banner + 3x2 Model/Storage/CPU/RAM/Display/Battery) -->
     <com.android.settingslib.widget.LayoutPreference
         android:key="orion_about_device_header"
-        android:order="0"
+        android:order="-100"
         android:layout="@layout/orion_about_phone_header"
         android:selectable="false"
         settings:controller="com.android.settings.deviceinfo.aboutphone.OrionAboutDeviceController"/>
@@ -33,6 +33,7 @@
     <!-- Device details -->
     <PreferenceCategory
         android:key="device_detail_category"
+        android:order="10"
         android:selectable="false"
         android:title="@string/my_device_info_device_details_category_title">
 
@@ -72,6 +73,7 @@
     <!-- Device identifiers -->
     <PreferenceCategory
         android:key="device_identifiers_category"
+        android:order="20"
         android:title="@string/my_device_info_device_identifiers_category_title">
 
         <!-- IP address -->
