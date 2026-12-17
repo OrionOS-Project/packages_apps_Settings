@@ -11,90 +11,90 @@
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 
-    <!-- Outer Bento Container Card (matches Expressive preference card surface color) -->
+    <!-- OrionOS Hero Banner Card (standalone at top, clickable -> FirmwareVersionSettings) -->
+    <LinearLayout
+        android:id="@+id/orion_about_hero_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="104dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="@drawable/orion_card_bg_sin_accent"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="18dp"
+        android:layout_marginBottom="12dp">
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:src="@drawable/ic_orion_logo"
+            android:tint="@color/settingslib_materialColorOnPrimaryContainer"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/orion_brand_name"
+                    android:textSize="22sp"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+
+                <TextView
+                    android:id="@+id/orion_about_status_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/orion_status_pill_bg"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:textSize="10sp"
+                    android:textAllCaps="true"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.06"
+                    android:textColor="@color/settingslib_materialColorOnPrimary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/orion_about_version_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp"
+                android:textColor="@color/settingslib_materialColorOnPrimaryContainer"
+                android:alpha="0.85" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_orion_chevron_right"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <!-- Bento Container Card wrapping Model, Storage, Processor, RAM, Display & Battery -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/orion_about_container_bg"
         android:padding="12dp">
-
-        <!-- OrionOS Hero Banner Card (clickable -> FirmwareVersionSettings) -->
-        <LinearLayout
-            android:id="@+id/orion_about_hero_card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="104dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="@drawable/orion_card_bg_sin_accent"
-            android:paddingHorizontal="20dp"
-            android:paddingVertical="18dp"
-            android:layout_marginBottom="10dp">
-
-            <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:src="@drawable/ic_orion_logo"
-                android:tint="@color/settingslib_materialColorOnPrimaryContainer"
-                android:importantForAccessibility="no" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="8dp">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/orion_brand_name"
-                        android:textSize="22sp"
-                        android:fontFamily="sans-serif-black"
-                        android:letterSpacing="-0.01"
-                        android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
-
-                    <TextView
-                        android:id="@+id/orion_about_status_badge"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/orion_status_pill_bg"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="2dp"
-                        android:textSize="10sp"
-                        android:textAllCaps="true"
-                        android:fontFamily="sans-serif-medium"
-                        android:letterSpacing="0.06"
-                        android:textColor="@color/settingslib_materialColorOnPrimary" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/orion_about_version_subtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="14sp"
-                    android:textColor="@color/settingslib_materialColorOnPrimaryContainer"
-                    android:alpha="0.85" />
-            </LinearLayout>
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@drawable/ic_orion_chevron_right"
-                android:importantForAccessibility="no" />
-        </LinearLayout>
 
         <!-- Row 1: Model & Storage (both clickable) -->
         <LinearLayout
